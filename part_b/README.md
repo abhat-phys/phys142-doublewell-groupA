@@ -18,9 +18,7 @@ It also asks whether a whole-path shift x_i → x_i + d helps the chain move bet
 | `code/part_b_measurements.py` | Path center and periodic correlation C(k δτ) for one path (FFT). |
 | `code/verify_part_b.py` | Deterministic checks (direct sum, reflection, translation, transfer-matrix fit). |
 | `../double_well_extension.ipynb` | Group notebook at the repo root; only its `V`, `sweep` and `seed_numba` are loaded (the notebook is not run). |
-| `code/slide_figures.py` | Slide-sized figures and equation images for the presentation (`results/slides/`). |
 | `results/` | `summary.json` and figures from the default run. |
-| `slides/` | Draft of the group deck with the Part B slides inserted after Peter's divider. |
 
 ## Run
 
@@ -50,5 +48,4 @@ lattice correlator gives ΔE = 0.1128 and |x01| = 1.3563, which accounts for the
 The shift cuts the center's τ_int about 250× but the correlator's only about 1.3×.
 
 Figures in `results/`: `correlation.png`, `seed_fits.png`, `run_length.png`, `mixing.png`, `tau_int.png`,
-`centers.png`, `paths.png`. Earlier runs for comparison: `results/pilot_3x20k/` (3 × 20,000 sweeps)
-and `results/run_10x200k/summary.json`.
+`centers.png`, `paths.png`. `results/pilot_3x20k/summary.json` holds the earlier 3 × 20,000-sweep pilot, which the notebook compares against.
