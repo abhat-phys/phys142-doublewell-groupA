@@ -60,7 +60,7 @@ The whole-path shift proposes d ~ Uniform[−2/√α, 2/√α], where 2/√α is
 
 | § | Section | Main functions |
 | --- | --- | --- |
-| 0 | Setup and settings | `save` |
+| 0 | Setup and settings | `save`, `metrics_box`, `fmt_range` |
 | 1 | Theory: path weight, eigenstate expansion, shift move | — |
 | 2 | Model and local sampler (from the group notebook) | `V`, `sweep`, `seed_numba` |
 | 3 | Benchmarks | `benchmark` (finite-difference eigenstates), `lattice_correlator`, `lattice_benchmark` (exact δτ transfer matrix) |
@@ -99,5 +99,16 @@ Every function has a docstring that gives its inputs, outputs and conventions.
 * The shift cuts the center's τ_int about 250×, but the correlator's τ_int only about 1.3×.
   C(τ) is unchanged under x → −x and depends on kinks *within* a path, which a uniform shift cannot create or remove.
 
-Figures in `results/`: `correlation.png`, `seed_fits.png`, `run_length.png`, `mixing.png`, `tau_int.png`,
-`centers.png`, `paths.png`.
+## Figures
+
+Every panel has a small boxed table of the numbers behind it, drawn by `metrics_box` (§0). Each figure is saved to `results/`:
+
+| File | Plot | Metric box |
+| --- | --- | --- |
+| `mixing.png` | Switches per 1000 sweeps and acceptance rates, per seed | Median [range] of switches and the gain from the shift; median slice and shift acceptance |
+| `tau_int.png` | τ_int of x̄ and C(β/2), per seed | Median τ_int per sampler and the local / shift ratio |
+| `centers.png` | Path-center time series (seed 1) | Switches, switches per 1000 sweeps, τ_int(x̄), fraction of time in a well, mean x̄ |
+| `paths.png` | Five sampled paths (seed 1) | Slice and shift acceptance, kinks per path, x̄ per path |
+| `correlation.png` | C(τ) with the fit; energy levels; gap by sampler | Fit, seed mean, benchmark and lattice values; E₀, E₁, ΔE and the fit's pull; whether the benchmark is in each 95% interval |
+| `seed_fits.png` | Per-seed ΔE and \|x01\| | Seed-to-seed SD per sampler and their ratio |
+| `run_length.png` | Gap and its error against sweeps used | Gap ± SE at the shortest and full length; log-log slope of the SE (−0.5 expected) |
