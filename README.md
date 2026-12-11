@@ -1,1 +1,1 @@
-# phys142-doublewell-groupA
+# Double Well Potential - Final Project Group A
