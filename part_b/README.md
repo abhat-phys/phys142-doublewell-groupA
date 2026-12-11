@@ -60,15 +60,15 @@ The whole-path shift proposes d ~ Uniform[−2/√α, 2/√α], where 2/√α is
 
 | § | Section | Main functions |
 | --- | --- | --- |
-| 0 | Setup and settings | `save`, `metrics_box`, `fmt_range` |
+| 0 | Setup, settings and plot style | `save`, `metrics_box`, `side_legend`, `pad`, `fmt_range` |
 | 1 | Theory: path weight, eigenstate expansion, shift move | — |
 | 2 | Model and local sampler (from the group notebook) | `V`, `sweep`, `seed_numba` |
 | 3 | Benchmarks | `benchmark` (finite-difference eigenstates), `lattice_correlator`, `lattice_benchmark` (exact δτ transfer matrix) |
 | 4 | C(τ) on one path, with FFT, reflection and translation checks | `measure_path` |
 | 5 | Two matched samplers, 20 seeds | `run_replicate`, `simulate` |
-| 6 | Mixing: well switches, τ_int, center traces, sample paths | `tau_int`, `count_switches`, `analyze`, `plot_mixing`, `plot_tau_int`, `plot_centers`, `plot_paths` |
-| 7 | Two-state fit, block bootstrap, fit-window sensitivity | `correlation_shape`, `fit_correlation`, `moving_block_means`, `plot_correlation` |
-| 8 | Seed spread, run-length scan, burn-in check, pulls | `plot_seed_fits`, `run_length_scan`, `plot_run_length` |
+| 6 | Mixing: well switches, τ_int, center traces, sample paths | `tau_int`, `count_switches`, `analyze`, `plot_switches`, `plot_acceptance`, `plot_tau_int`, `plot_center_trace`, `plot_paths` |
+| 7 | Two-state fit, block bootstrap, fit-window sensitivity | `correlation_shape`, `fit_correlation`, `moving_block_means`, `plot_correlation_fit`, `plot_energy_levels`, `plot_gap_by_sampler` |
+| 8 | Seed spread, run-length scan, burn-in check, pulls | `plot_seed_fit`, `run_length_scan`, `plot_run_length_gap`, `plot_run_length_error` |
 | 9 | Deterministic check: the fit recovers the exact lattice gap | — |
 | 10 | Write `results/summary.json` | — |
 
@@ -101,14 +101,20 @@ Every function has a docstring that gives its inputs, outputs and conventions.
 
 ## Figures
 
-Every panel has a small boxed table of the numbers behind it, drawn by `metrics_box` (§0). Each figure is saved to `results/`:
+Every figure holds a single plot. Each has a small boxed table of the numbers behind it, drawn by `metrics_box` (§0). The box sits beside the axes, so it never covers data, and any legend sits under it.
+
+The notebook fixes a light theme: black text on white, with the boxes on light grey. Figures look the same in a dark editor theme. Text is at least 11 pt, and the sampler colors appear only on marks, never as text color. Each figure is saved to `results/`:
 
 | File | Plot | Metric box |
 | --- | --- | --- |
-| `mixing.png` | Switches per 1000 sweeps and acceptance rates, per seed | Median [range] of switches and the gain from the shift; median slice and shift acceptance |
-| `tau_int.png` | τ_int of x̄ and C(β/2), per seed | Median τ_int per sampler and the local / shift ratio |
-| `centers.png` | Path-center time series (seed 1) | Switches, switches per 1000 sweeps, τ_int(x̄), fraction of time in a well, mean x̄ |
-| `paths.png` | Five sampled paths (seed 1) | Slice and shift acceptance, kinks per path, x̄ per path |
-| `correlation.png` | C(τ) with the fit; energy levels; gap by sampler | Fit, seed mean, benchmark and lattice values; E₀, E₁, ΔE and the fit's pull; whether the benchmark is in each 95% interval |
-| `seed_fits.png` | Per-seed ΔE and \|x01\| | Seed-to-seed SD per sampler and their ratio |
-| `run_length.png` | Gap and its error against sweeps used | Gap ± SE at the shortest and full length; log-log slope of the SE (−0.5 expected) |
+| `switches.png` | Well switches per 1000 sweeps, one dot per seed, with medians | Median [range] per sampler and the gain from the shift |
+| `acceptance.png` | Single-slice and shift acceptance, one dot per seed | Median slice and shift acceptance per sampler |
+| `tau_int.png` | τ_int of x̄ and C(β/2), one dot per seed | Median τ_int per sampler and the local / shift ratio |
+| `centers_local.png`, `centers_shift.png` | Path-center time series (chain 1, seed 10142), one sampler each, same y-range | Switches, switches per 1000 sweeps, τ_int(x̄), fraction of time in a well, mean x̄ |
+| `paths_local.png`, `paths_shift.png` | Five sampled paths (chain 1, seed 10142), one sampler each, same y-range | Slice and shift acceptance, kinks per path, x̄ per path |
+| `correlation_fit.png` | C(τ) with the two-state fit and the benchmark curve | ΔE and \|x01\| for fit (with 95% interval), benchmark and lattice; seed mean and its pull |
+| `energy_levels.png` | Benchmark E0, E1 next to E0 + fitted ΔE (95% band) | E0, E1, ΔE, fitted ΔE, difference and pull |
+| `gap_by_sampler.png` | Pooled-fit ΔE and 95% interval per sampler | Benchmark, whether it is in each interval, pull |
+| `seed_fits_gap.png`, `seed_fits_matrix_element.png` | Per-seed fits, pooled fit and seed mean, for ΔE and for \|x01\| | Seed mean ± SE, pulls vs benchmark and lattice, seed SD and its ratio |
+| `run_length_gap.png` | Gap (seed mean ± SE) against sweeps used | Gap ± SE at the shortest and full length; benchmark |
+| `run_length_error.png` | Standard error of the gap against sweeps used | Log-log slope of the SE (−0.5 expected) |
