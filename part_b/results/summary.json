@@ -1,16 +1,17 @@
 {
   "settings": {
-    "beta": 16,
-    "dtau": 0.1,
+    "seed": 10142,
+    "quick": false,
     "alpha": 0.4,
+    "beta": 16.0,
+    "dtau": 0.1,
+    "n_slices": 160,
     "hit": 0.6,
     "burn": 20000,
     "sweeps": 500000,
     "reps": 20,
     "thin": 25,
-    "seed": 10142,
     "bootstrap": 400,
-    "n_slices": 160,
     "switch_threshold": 0.7905694150420948,
     "shift_half_width": 3.162277660168379
   },
@@ -18,7 +19,11 @@
     "E0": 1.2344903298946213,
     "E1": 1.3469202850877637,
     "gap": 0.11242995519314247,
-    "matrix_element": 1.3511726588376725
+    "matrix_element": 1.3511726588376725,
+    "lattice": {
+      "gap": 0.11283742301898987,
+      "matrix_element": 1.35626331589943
+    }
   },
   "arms": {
     "local_only": {
